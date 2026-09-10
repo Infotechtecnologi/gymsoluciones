@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G&M Soluciones - Pintura, Yeso, PVC y Acabados Profesional</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter & Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            navy: '#001E36',
+                            blue: '#002B49',
+                            cyan: '#0066CC',
+                            green: '#25D366',
+                            brightGreen: '#38EF7D',
+                            slateBg: '#F8FAFC',
+                            cardBorder: '#E2E8F0'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glow-green {
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.3);
+        }
+        .glow-green:hover {
+            box-shadow: 0 6px 28px rgba(37, 211, 102, 0.45);
+        }
+        .corporate-grid {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+    </style>
+    <script>
+        function loadFallbackLogo(img, type) {
+            const fallbacks = ["20267_4.png", "20267_3.png", "20267_2.png", "20267.png"];
+            let step = parseInt(img.dataset.step || "0");
+            
+            if (step < fallbacks.length - 1) {
+                img.dataset.step = step + 1;
+                img.src = fallbacks[step + 1];
+                return;
+            }
+            
+            img.onerror = null;
+            const container = img.parentElement;
+            if (type === 'nav') {
+                container.innerHTML = `<svg viewBox="0 0 100 100" class="h-12 w-12"><circle cx="50" cy="50" r="46" fill="#FFFFFF" stroke="#25D366" stroke-width="4"/><text x="50" y="58" text-anchor="middle" font-family="'Outfit', sans-serif" font-weight="800" font-size="28" fill="#002B49">G&M</text></svg>`;
+            } else if (type === 'hero') {
+                container.innerHTML = `<svg viewBox="0 0 300 300" class="w-full h-auto max-w-[320px] mx-auto drop-shadow-md" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gmG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#002B49"/><stop offset="100%" stop-color="#25D366"/></linearGradient></defs><circle cx="150" cy="150" r="140" fill="#FFFFFF" stroke="#25D366" stroke-width="6"/><circle cx="150" cy="150" r="132" fill="none" stroke="#002B49" stroke-width="2" stroke-dasharray="6 4"/><text x="150" y="115" text-anchor="middle" font-family="'Outfit', sans-serif" font-weight="900" font-size="54" fill="url(#gmG)">G&amp;M</text><text x="150" y="155" text-anchor="middle" font-family="'Outfit', sans-serif" font-weight="800" font-size="22" fill="#002B49">SOLUCIONES</text><text x="150" y="180" text-anchor="middle" font-family="'Outfit', sans-serif" font-weight="700" font-size="11" fill="#0066CC" letter-spacing="1.5">PINTURA • YESO • PVC</text><line x1="60" y1="192" x2="240" y2="192" stroke="#25D366" stroke-width="3" stroke-linecap="round"/><text x="150" y="218" text-anchor="middle" font-family="'Outfit', sans-serif" font-style="italic" font-weight="600" font-size="12" fill="#002B49">"Tu espacio, nuestro compromiso"</text><path d="M 80 235 Q 150 250 220 235" fill="none" stroke="#25D366" stroke-width="3" stroke-linecap="round"/></svg>`;
+            } else {
+                container.innerHTML = `<svg viewBox="0 0 100 100" class="h-20 w-20"><circle cx="50" cy="50" r="46" fill="#FFFFFF" stroke="#25D366" stroke-width="4"/><text x="50" y="58" text-anchor="middle" font-family="'Outfit', sans-serif" font-weight="800" font-size="26" fill="#002B49">G&M</text></svg>`;
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-brightGreen selection:text-brand-navy">
+
+    <!-- Navegación Corporativa Superior -->
+    <nav class="fixed top-0 left-0 w-full bg-brand-navy/95 backdrop-blur-md text-white z-50 shadow-lg border-b border-white/10 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo Principal Nav (Alta Visibilidad y Enmarcado Circular) -->
+                <a href="#" class="flex items-center gap-4 group py-2">
+                    <div class="bg-white p-1 rounded-full shadow-lg border border-brand-brightGreen/50 flex items-center justify-center transition-transform group-hover:scale-105 duration-300">
+                        <img src="20267_4.png" alt="G&M Soluciones Logo" class="h-12 w-12 object-contain rounded-full" onerror="loadFallbackLogo(this, 'nav')">
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-extrabold text-xl sm:text-2xl tracking-tight text-white leading-none">G&M <span class="text-brand-brightGreen">SOLUCIONES</span></span>
+                        <span class="text-[11px] text-slate-300 tracking-widest uppercase mt-1 font-semibold">Servicios Profesionales</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces de Navegación -->
+                <div class="hidden md:flex items-center space-x-8 text-sm font-semibold tracking-wide">
+                    <a href="#servicios" class="text-slate-200 hover:text-brand-brightGreen transition-colors">Servicios</a>
+                    <a href="#empresa" class="text-slate-200 hover:text-brand-brightGreen transition-colors">Nosotros</a>
+                    <a href="#proceso" class="text-slate-200 hover:text-brand-brightGreen transition-colors">Metodología</a>
+                    <a href="#contacto" class="text-slate-200 hover:text-brand-brightGreen transition-colors">Contacto</a>
+                </div>
+
+                <!-- Botón CTA Menú -->
+                <div>
+                    <a href="https://wa.me/598094390674?text=Hola,%20quisiera%20solicitar%20un%20presupuesto" target="_blank" 
+                       class="inline-flex items-center gap-2 bg-brand-green hover:bg-emerald-500 text-white font-bold text-sm px-5 py-2.5 rounded-lg transition-all duration-300 shadow-md glow-green transform hover:-translate-y-0.5">
+                        <i class="fab fa-whatsapp text-lg"></i>
+                        <span class="hidden sm:inline">Presupuesto</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section Empresarial con Logo Prominente -->
+    <header class="relative pt-32 pb-24 md:pt-40 md:pb-32 bg-gradient-to-b from-brand-navy via-brand-blue to-slate-900 text-white corporate-grid overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 text-center relative z-10">
+            
+            <!-- Contenedor Circular Destacado del Logo Oficial -->
+            <div class="relative inline-block mb-8 group">
+                <div class="absolute -inset-2 bg-gradient-to-r from-brand-brightGreen via-teal-400 to-emerald-500 rounded-full blur-md opacity-75 group-hover:opacity-100 transition duration-500"></div>
+                <div class="relative p-3 sm:p-5 bg-white rounded-full shadow-2xl border-4 border-white flex items-center justify-center max-w-[260px] sm:max-w-[320px] md:max-w-[360px] mx-auto transform hover:scale-105 transition-all duration-300 min-h-[220px]">
+                    <img src="20267_4.png" alt="G&M Soluciones Logo Oficial" class="w-full h-auto object-contain rounded-full drop-shadow-md" onerror="loadFallbackLogo(this, 'hero')">
+                </div>
+            </div>
+
+            <!-- Titular y Eslogan -->
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4 uppercase">
+                G&M <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-brightGreen to-emerald-400">Soluciones</span>
+            </h1>
+
+            <p class="text-xl sm:text-2xl font-light italic text-slate-200 mb-3 max-w-2xl mx-auto">
+                "Tu espacio, nuestro compromiso"
+            </p>
+            
+            <p class="text-sm sm:text-base font-normal text-slate-300 mb-10 max-w-2xl mx-auto leading-relaxed">
+                Especialistas en Pintura de Interior y Exterior, Trabajos en Yeso, Cielorrasos de PVC y Mantenimiento Integral de Edificaciones.
+            </p>
+
+            <!-- Acciones Directas de Contacto (WhatsApp / Email) -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto">
+                <a href="https://wa.me/598094390674?text=Hola%20G%26M%20Soluciones,%20quisiera%20solicitar%20un%20presupuesto" target="_blank" 
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-brand-green hover:bg-emerald-500 text-white font-bold text-base px-8 py-4 rounded-xl shadow-xl glow-green transition-all transform hover:-translate-y-1">
+                    <i class="fab fa-whatsapp text-2xl"></i>
+                    <span>Contactar por WhatsApp</span>
+                </a>
+                <a href="mailto:Gymsoluciones01@gmail.com" 
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-white/10 hover:bg-white/20 text-white font-semibold text-base px-6 py-4 rounded-xl backdrop-blur-md border border-white/20 transition-all hover:border-white/40">
+                    <i class="fas fa-envelope text-xl text-brand-brightGreen"></i>
+                    <span>Enviar Correo</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Barra de Garantía y Valores Empresariales -->
+    <section class="relative z-20 -mt-10 max-w-6xl mx-auto px-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-white rounded-2xl shadow-xl p-6 border border-slate-200">
+            <div class="flex items-center gap-4 p-3 border-r border-slate-100 last:border-0">
+                <div class="w-12 h-12 rounded-xl bg-blue-50 text-brand-cyan flex items-center justify-center text-xl shrink-0">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-brand-navy text-sm">Presupuesto Sin Cargo</h3>
+                    <p class="text-xs text-slate-500">Cotizaciones claras y detalladas</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4 p-3 border-r border-slate-100 last:border-0">
+                <div class="w-12 h-12 rounded-xl bg-emerald-50 text-brand-green flex items-center justify-center text-xl shrink-0">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-brand-navy text-sm">Garantía Escrita</h3>
+                    <p class="text-xs text-slate-500">Respaldo profesional en cada obra</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4 p-3 border-r border-slate-100 last:border-0">
+                <div class="w-12 h-12 rounded-xl bg-blue-50 text-brand-cyan flex items-center justify-center text-xl shrink-0">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-brand-navy text-sm">Puntualidad Absoluta</h3>
+                    <p class="text-xs text-slate-500">Cumplimiento estricto de plazos</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4 p-3">
+                <div class="w-12 h-12 rounded-xl bg-emerald-50 text-brand-green flex items-center justify-center text-xl shrink-0">
+                    <i class="fas fa-broom"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-brand-navy text-sm">Trabajo Limpio</h3>
+                    <p class="text-xs text-slate-500">Cuidado y protección de áreas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Servicios Corporativos (Limpia sin imágenes genéricas) -->
+    <section id="servicios" class="py-24 px-4 max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="text-brand-cyan font-bold text-xs uppercase tracking-widest bg-blue-50 px-4 py-1.5 rounded-full">Soluciones Especializadas</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight mt-3">Nuestros Servicios Empresariales</h2>
+            <div class="w-16 h-1 bg-brand-green mx-auto my-4 rounded-full"></div>
+            <p class="text-slate-600 text-base">Ejecutamos proyectos residenciales, comerciales e industriales con altos estándares de calidad y terminaciones impecables.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <!-- Servicio 1: Pintura de Interior -->
+            <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-all border border-slate-200 flex flex-col justify-between group hover:border-brand-cyan">
+                <div>
+                    <div class="w-16 h-16 rounded-2xl bg-blue-50 text-brand-cyan flex items-center justify-center text-2xl mb-6 group-hover:bg-brand-cyan group-hover:text-white transition-colors">
+                        <i class="fas fa-paint-roller"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Pintura de Interior</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                        Tratamiento integral de muros y techos, preparado de superficies, lijado profesional, enduido completo y aplicación de látex de primera calidad.
+                    </p>
+                </div>
+                <ul class="text-xs text-slate-500 space-y-2 border-t border-slate-100 pt-4 font-medium">
+                    <li class="flex items-center gap-2"><i class="fas fa-check text-brand-green"></i> Paredes y Cielorrasos</li>
+                    <li class="flex items-center gap-2"><i class="fas fa-check text-brand-green"></i> Enduido e Imprimación</li>
+                    <li class="flex items-center gap-2"><i class="fas fa-check text-brand-green"></i> Combinación de Colores</li>
+                </ul>
+            </div>
+
+            <!-- Servicio 2: Pintura en Exterior -->
+            <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-all border border-slate-200 flex flex-col justify-between group hover:border-brand-green">
+                <div>
+                    <div class="w-16 h-16 rounded-2xl bg-emerald-50 text-brand-green flex items-center justify-center text-2xl mb-6 group-hover:bg-brand-green group-hover:text-white transition-colors">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Pintura en Exterior</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                        Protección e impermeabilización de fachadas, muros perimetrales y frentes. Tratamiento anti-humedad y revestimientos resistentes a la intemperie.
+                    </p>
+                </div>
+                <ul class="text-xs text-slate-500 space-y-2 border-t border-slate-100 pt-4 font-medium">
+                    <li class="flex items-center gap-2"><i class="fas fa-check text-brand-green"></i> Impermeabilización de Muros</li>
+                    <li class="flex items-center gap-2"><i class="fas fa-check text-brand-green"></i> Reparación de Fisuras</li>
+                    <li class="flex items-center gap-2"><i class="fas fa-check text-brand-green"></i> Pinturas Elastoméricas</li>
+                </ul>
+            </div>
+
+            <!-- Servicio 3: Trabajos en Yeso -->
+            <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-all border border-slate-200 flex flex-col justify-between group hover:border-amber-500">
+                <div>
+                    <div class="w-16 h-16 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl mb-6 group-hover:bg-amber-500 group-hover:text-white transition-colors">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Trabajos en Yeso</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                        Instalación de cielo rasos en yeso/drywall, divisiones interiores, tabiques, cajones decorativos y apliques para iluminación LED integrados.
+                    </p>
+                </div>
+                <ul class="text-xs text-slate-500 space-y-2 border-t border-slate-100 pt-4 font-medium">
+                    <li class="flex items-center gap-2"><i class="fas fa-check text-brand-green"></i> Cielo Rasos Suspendidos</li>
+                    <li class="flex items-center gap-2"><i class="fas fa-check text-brand-green"></i> Tabiques Divisorios</li>
+                    <li class="flex items-center gap-2"><i class="fas fa-check text-brand-green"></i> Molduras y Detalles</li>
+                </ul>
+            </div>
+
+            <!-- Servicio 4: Cielorrasos de PVC -->
+            <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-all border border-slate-200 flex flex-col justify-between group hover:border-teal-500">
+                <div>
+                    <div class="w-16 h-16 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-2xl mb-6 group-hover:bg-teal-500 group-hover:text-white transition-colors">
+                        <i class="fas fa-border-all"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Cielorrasos de PVC</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                        Solución moderna, higiénica e inalterable ante la humedad. Ideal para cocinas, baños, oficinas, comercios, aleros y galerías.
+                    </p>
+                </div>
+                <ul class="text-xs text-slate-500 space-y-2 border-t border-slate-100 pt-4 font-medium">
+                    <li class="flex items-center gap-2"><i class="fas fa-check text-brand-green"></i> 100% Resistente al Agua</li>
+                    <li class="flex items-center gap-2"><i class="fas fa-check text-brand-green"></i> Cero Mantenimiento</li>
+                    <li class="flex items-center gap-2"><i class="fas fa-check text-brand-green"></i> Instalación Rápida</li>
+                </ul>
+            </div>
+
+            <!-- Servicio 5: Reparaciones y Terminaciones -->
+            <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-all border border-slate-200 flex flex-col justify-between group hover:border-indigo-500 lg:col-span-2">
+                <div>
+                    <div class="w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-2xl mb-6 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Reparaciones y Mantenimiento</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                        Arreglo de grietas, retoques de terminaciones, reparación de parches por filtraciones, sellado de juntas y mantenimiento general de pintura en inmuebles.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 border-t border-slate-100 pt-4 text-xs text-slate-500 font-medium">
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-brand-green"></i> Sellado de Grietas y Fisuras</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-brand-green"></i> Retoque de Zócalos y Molduras</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-brand-green"></i> Arreglos post-humedad</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-check text-brand-green"></i> Mantenimiento Comercial</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Sección de Metodología de Trabajo Corporativa -->
+    <section id="proceso" class="py-20 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-brightGreen font-bold text-xs uppercase tracking-widest bg-white/10 px-4 py-1.5 rounded-full">Proceso Eficiente</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-3">¿Cómo Trabajamos?</h2>
+                <div class="w-16 h-1 bg-brand-green mx-auto my-4 rounded-full"></div>
+                <p class="text-slate-300 text-base">Un método estructurado que garantiza resultados óptimos, orden y tranquilidad para nuestros clientes.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Paso 1 -->
+                <div class="bg-brand-navy p-6 rounded-2xl border border-slate-800 text-center relative">
+                    <div class="w-12 h-12 rounded-full bg-brand-green text-white font-extrabold text-xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                        1
+                    </div>
+                    <h4 class="font-bold text-lg mb-2 text-white">Consulta Inicial</h4>
+                    <p class="text-slate-400 text-xs leading-relaxed">Nos contactas vía WhatsApp o Correo detallando tus necesidades o la obra a realizar.</p>
+                </div>
+
+                <!-- Paso 2 -->
+                <div class="bg-brand-navy p-6 rounded-2xl border border-slate-800 text-center relative">
+                    <div class="w-12 h-12 rounded-full bg-brand-cyan text-white font-extrabold text-xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                        2
+                    </div>
+                    <h4 class="font-bold text-lg mb-2 text-white">Presupuesto</h4>
+                    <p class="text-slate-400 text-xs leading-relaxed">Evaluamos el proyecto y enviamos un presupuesto transparente sin costo alguno.</p>
+                </div>
+
+                <!-- Paso 3 -->
+                <div class="bg-brand-navy p-6 rounded-2xl border border-slate-800 text-center relative">
+                    <div class="w-12 h-12 rounded-full bg-brand-green text-white font-extrabold text-xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                        3
+                    </div>
+                    <h4 class="font-bold text-lg mb-2 text-white">Ejecución Profesional</h4>
+                    <p class="text-slate-400 text-xs leading-relaxed">Comenzamos la obra en la fecha pautada cumpliendo con normas de limpieza y orden.</p>
+                </div>
+
+                <!-- Paso 4 -->
+                <div class="bg-brand-navy p-6 rounded-2xl border border-slate-800 text-center relative">
+                    <div class="w-12 h-12 rounded-full bg-emerald-400 text-brand-navy font-extrabold text-xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                        4
+                    </div>
+                    <h4 class="font-bold text-lg mb-2 text-white">Entrega & Garantía</h4>
+                    <p class="text-slate-400 text-xs leading-relaxed">Revisión minuciosa de cada detalle junto al cliente y entrega final garantizada.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Contacto Directo (Solo WhatsApp y Correo) -->
+    <section id="contacto" class="py-24 px-4 bg-slate-50">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-brand-cyan font-bold text-xs uppercase tracking-widest bg-blue-50 px-4 py-1.5 rounded-full">Contacto Inmediato</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight mt-3">Comunícate Con Nosotros</h2>
+                <div class="w-16 h-1 bg-brand-green mx-auto my-4 rounded-full"></div>
+                <p class="text-slate-600 text-base">Solicita tu presupuesto sin compromiso directamente mediante nuestros canales oficiales.</p>
+            </div>
+
+            <!-- Tarjetas de Canales de Contacto Directos -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+                
+                <!-- Tarjeta WhatsApp -->
+                <a href="https://wa.me/598094390674?text=Hola%20G%26M%20Soluciones,%20quisiera%20solicitar%20un%20presupuesto." 
+                   target="_blank" 
+                   class="group bg-white border-2 border-emerald-200 hover:border-brand-green p-8 rounded-3xl transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col items-center text-center">
+                    <div class="w-20 h-20 rounded-2xl bg-brand-green text-white flex items-center justify-center text-4xl mb-6 shadow-md group-hover:scale-110 transition-transform">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full mb-3">Respuesta Rápida</span>
+                    <h3 class="text-2xl font-extrabold text-slate-900 mb-1">WhatsApp Directo</h3>
+                    <p class="text-emerald-600 font-extrabold text-2xl mb-4">0943 906 74</p>
+                    <span class="inline-flex items-center gap-2 text-sm font-bold text-brand-green group-hover:translate-x-1 transition-transform">
+                        <span>Iniciar Conversación</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </span>
+                </a>
+
+                <!-- Tarjeta Correo Electrónico -->
+                <a href="mailto:Gymsoluciones01@gmail.com" 
+                   class="group bg-white border-2 border-blue-200 hover:border-brand-cyan p-8 rounded-3xl transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col items-center text-center">
+                    <div class="w-20 h-20 rounded-2xl bg-brand-cyan text-white flex items-center justify-center text-4xl mb-6 shadow-md group-hover:scale-110 transition-transform">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-blue-800 bg-blue-100 px-3 py-1 rounded-full mb-3">Atención Formal</span>
+                    <h3 class="text-2xl font-extrabold text-slate-900 mb-1">Correo Electrónico</h3>
+                    <p class="text-brand-cyan font-bold text-base sm:text-lg mb-4 break-all">Gymsoluciones01@gmail.com</p>
+                    <span class="inline-flex items-center gap-2 text-sm font-bold text-brand-cyan group-hover:translate-x-1 transition-transform">
+                        <span>Enviar un Email</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </span>
+                </a>
+
+            </div>
+
+            <!-- Horario y Compromiso -->
+            <div class="mt-12 text-center text-slate-500 text-sm flex items-center justify-center gap-2 font-medium">
+                <i class="fas fa-clock text-brand-green"></i>
+                <span>Atención Comercial: <strong>Lunes a Sábados</strong></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Botón Flotante de WhatsApp -->
+    <a href="https://wa.me/598094390674?text=Hola%20G%26M%20Soluciones,%20quisiera%20solicitar%20un%20presupuesto." 
+       target="_blank" 
+       title="Chatear por WhatsApp"
+       class="fixed bottom-6 right-6 z-50 bg-brand-green hover:bg-emerald-500 text-white w-16 h-16 rounded-2xl flex items-center justify-center text-3xl shadow-2xl transition-all transform hover:scale-110 glow-green active:scale-95">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Pie de Página Corporativo -->
+    <footer class="bg-brand-navy text-white py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            
+            <!-- Logo Oficial Footer (Ajuste Circular) -->
+            <div class="inline-block bg-white p-2 rounded-full shadow-xl border-2 border-brand-brightGreen/60 mb-6 transform hover:scale-105 transition-transform duration-300">
+                <img src="20267_4.png" alt="G&M Soluciones Logo Footer" class="h-20 w-20 object-contain rounded-full" onerror="loadFallbackLogo(this, 'footer')">
+            </div>
+
+            <div class="mb-4">
+                <span class="font-extrabold text-2xl tracking-tight">G&M <span class="text-brand-brightGreen">SOLUCIONES</span></span>
+            </div>
+
+            <p class="text-slate-400 text-sm max-w-md mx-auto mb-6">
+                Pintura de Interior y Exterior • Trabajos en Yeso • Cielorrasos de PVC • Reparaciones y Terminaciones
+            </p>
+
+            <div class="text-slate-500 text-xs border-t border-slate-800/80 pt-6">
+                &copy; G&M Soluciones. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
